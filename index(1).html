@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>La macchina delle moltiplicazioni</title>
+<style>
+:root{--ink:#172b44;--muted:#52647a;--line:#dce5ef;--blue:#2266c5;--paper:#fff;--bg:#edf4fb;--focus:#ffbd42;--shadow:0 6px 22px #233c6110;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);font-size:clamp(15px,1.15vw,19px)}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;min-height:48px;border:0;border-radius:12px;padding:.65rem .95rem;font-weight:750;line-height:1.15;transition:background .15s,transform .15s}button:active:not(:disabled){transform:translateY(2px)}button:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:3px}button:disabled{cursor:default;background:#e8edf3!important;color:#78869a!important;box-shadow:none!important;border-color:#e8edf3!important}.primary{background:#185db6;color:white;box-shadow:0 3px 0 #124482}.secondary{background:#e5effc;color:#164b91;border:1px solid #c5d9f6}.quiet{background:#f0f3f7;color:#314b68;border:1px solid #dce5ef}.accent{background:#146b55;color:white;box-shadow:0 3px 0 #0b493a}.shell{max-width:1800px;margin:auto;padding:clamp(12px,2vw,28px)}
+header{display:flex;align-items:center;gap:15px;margin-bottom:15px}.logo{width:63px;height:63px;flex:none;border-radius:17px;background:#dcecff;display:grid;place-items:center;color:#185db6;font-size:2.4rem;font-weight:850}h1{font-size:clamp(1.55rem,3vw,2.7rem);line-height:1.08;letter-spacing:-.045em;margin:0}header p{margin:.25rem 0 0;color:var(--muted);font-size:.94rem}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.setup{padding:14px 18px;display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.field{display:grid;gap:5px}.field label{font-size:.82rem;font-weight:750;color:#41546c}.field input{width:clamp(95px,11vw,155px);min-height:50px;border:2px solid #b8cce4;border-radius:10px;padding:.35rem .6rem;font-weight:800;font-size:1.45rem;color:var(--ink);background:#f8fbff;font-variant-numeric:tabular-nums}.times{align-self:end;font-size:1.7rem;font-weight:800;padding:0 2px 9px;color:#627895}.error{color:#a12727;font-weight:700;flex-basis:100%;margin:0}.error:empty{display:none}.setup .reset{margin-left:auto}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px}.toolbar button{flex:1 1 155px}.toolbar .next{flex:1.4 1 200px}.toolbar-note{flex-basis:100%;margin:0;color:var(--muted);font-size:.75rem;text-align:center}.toolbar{position:sticky;top:0;z-index:5}.progress{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:.86rem;color:var(--muted);font-weight:700}.progress-line{height:9px;flex:1;background:#d9e5f2;border-radius:10px;overflow:hidden}.progress-line span{height:100%;display:block;background:#2874c8;border-radius:10px;transition:width .25s}.workspace{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.25fr);gap:14px;align-items:start}.board,.visual{padding:clamp(12px,1.7vw,22px);min-width:0}.sectionhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.sectionhead h2{margin:0;font-size:1.15rem;letter-spacing:-.025em}.small{font-size:.78rem;color:var(--muted);font-weight:650}.notebook{overflow-x:auto;background:#fbfdff;border:1px solid #e0e9f4;border-radius:12px;padding:8px;position:relative}.mathgrid{border-collapse:separate;border-spacing:2px;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}.mathgrid .labelcol{width:clamp(46px,6.2vw,90px)}.mathgrid .signcol{width:22px}.mathgrid td,.mathgrid th{text-align:center;padding:0;vertical-align:middle}.mathgrid .place{font-size:clamp(.65rem,1.1vw,.88rem);font-weight:800;height:25px;border-bottom:3px solid var(--pc);color:#35465c;white-space:nowrap}.mathgrid .digit{height:clamp(34px,4vw,63px);font-size:clamp(1.25rem,3.3vw,2.65rem);font-weight:800;line-height:1;background:color-mix(in srgb,var(--pc) 5%,white);border-radius:5px;border:1px solid color-mix(in srgb,var(--pc) 17%,white);color:#172b44}.mathgrid .digit.empty{color:transparent}.mathgrid .digit.active{background:#fff0b5;border:2px solid #e5a528;box-shadow:inset 0 0 0 1px white}.mathgrid .digit.written{background:#e5f3ed;border-color:#92cdb5}.mathgrid .digit.shift{color:#657890;background:#edf2f7}.mathgrid .rowlabel{text-align:left;font-size:.72rem;color:var(--muted);font-weight:750;line-height:1.05;overflow-wrap:anywhere}.mathgrid .sign{font-size:1.5rem;font-weight:800}.mathgrid .carry td{height:23px;font-size:clamp(.72rem,1.3vw,1.02rem);font-weight:800;color:#9b4a08}.mathgrid .carry .carryval{background:#fff0d9;border:1px solid #efd0a0;border-radius:5px}.mathgrid .carry .rowlabel{font-size:.66rem;color:#93520f}.mathgrid .rule td{height:7px;border-top:3px solid #294563}.mathgrid .finalrow .digit{background:#dbf3e7;border-color:#90cdb0;color:#125b40}.mathgrid .finalrow .digit.empty{color:transparent}.mathgrid .pending .digit{background:#f1f5fa;border-style:dashed}.boardnote{font-size:.87rem;line-height:1.45;color:#455d78;margin:12px 0 0}.keyline{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.75rem;color:#52647a}.keyline span{display:flex;align-items:center;gap:5px}.swatch{width:15px;height:15px;border-radius:4px;border:1px solid #d1a342;background:#fff0b5}.swatch.c{background:#fff0d9;border-color:#efd0a0}.swatch.w{background:#e5f3ed;border-color:#92cdb5}
+.stepbadge{display:inline-flex;align-items:center;gap:7px;background:#e9f1fb;color:#23578e;border-radius:999px;font-weight:800;font-size:.79rem;padding:5px 10px}.stepheading{font-size:clamp(1.25rem,2.2vw,1.95rem);line-height:1.15;margin:12px 0 7px;letter-spacing:-.035em}.formula{font-size:clamp(1.25rem,3vw,2.45rem);font-weight:850;line-height:1.15;letter-spacing:-.035em;margin:9px 0;overflow-wrap:anywhere}.explanation{font-size:1rem;line-height:1.45;margin:8px 0 16px;color:#354b65}.visualbody{display:grid;gap:12px}.quantity{border:1px solid #dce5ee;border-radius:12px;padding:10px;background:#f8fbfe;min-width:0}.quantity-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px;font-weight:800}.quantity-head .amount{font-size:.88rem;color:#3b4e65;font-weight:750}.blockgroups{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.group{border:1px solid #d9e4ef;border-radius:9px;background:white;padding:7px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}.group.ten{border:2px dashed #a9bad0;background:#f0f5fb}.group .pieces{display:grid;grid-template-columns:repeat(var(--cols),var(--bw));gap:4px;align-items:center;justify-content:start}.group .glabel{font-size:.68rem;color:#4b617a;text-align:center;line-height:1.2;font-weight:750}.block{display:inline-flex;width:var(--bw,38px);height:var(--bh,29px);justify-content:center;align-items:center;flex:none}.block svg{display:block;width:100%;height:100%;overflow:visible}.zero{display:inline-block;font-size:1rem;font-weight:700;color:#63768d;padding:8px}.afterchange{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.changegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px}.exchange{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(70px,.4fr);gap:8px;align-items:center;border:1px solid #d7e3ed;border-radius:12px;background:#fbfdff;padding:8px}.exchange .from,.exchange .to{display:grid;justify-items:center;gap:4px;text-align:center;font-size:.76rem;font-weight:750}.exchange .pieces{display:grid;grid-template-columns:repeat(5,var(--bw));gap:3px;justify-content:center}.exchange .arrow{color:#526a86;font-size:1.6rem;font-weight:850;text-align:center}.exchange .to .block{--bw:49px;--bh:42px}.exchange .to{animation:appear .38s ease-out both}@keyframes appear{from{transform:scale(.7);opacity:.25}to{transform:scale(1);opacity:1}}.decomposition{display:flex;flex-wrap:wrap;gap:8px}.placecard{border:1px solid #dae4ee;border-top:4px solid var(--pc);border-radius:10px;padding:8px;background:#f8fbff;min-width:110px;flex:1 1 115px}.placecard h3{margin:0 0 7px;font-size:.8rem;line-height:1.15}.placecard .blockgroups{gap:4px}.placecard .group{padding:5px;max-width:100%}.placecard .pieces{grid-template-columns:repeat(3,var(--bw))}.placecard .glabel{display:none}.plusparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.plusparts .quantity{padding:8px}.callout{background:#eaf5ee;border:1px solid #bee0cb;border-radius:10px;padding:10px 12px;color:#185d41;font-weight:750;font-size:.91rem;line-height:1.4}.callout.blue{background:#eaf2ff;border-color:#c3d7f4;color:#204e85}.legend{margin-top:14px;padding:12px 15px}.legend h2{font-size:.9rem;margin:0 0 9px}.legend-items{display:flex;flex-wrap:wrap;gap:10px 18px}.legend-item{display:flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;min-height:32px}.legend-item .block{--bw:32px;--bh:27px}.foot{margin:14px 0 3px;font-size:.75rem;color:#60758d;text-align:center}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:851px) and (min-height:760px){.board{position:sticky;top:105px}}@media(max-width:850px){.workspace{grid-template-columns:1fr}.mathgrid .digit{height:47px;font-size:2rem}.mathgrid .labelcol{width:76px}.mathgrid .place{font-size:.8rem}.mathgrid .carry td{font-size:.92rem}.setup .reset{margin-left:0}.board,.visual{padding:14px}}@media(max-width:440px){.shell{padding:9px}.logo{width:48px;height:48px;font-size:1.8rem}.setup{padding:10px;gap:8px}.setup button{flex:1 1 125px}.toolbar{padding:9px;gap:7px}.toolbar button{flex:1 1 130px;font-size:.87rem}.mathgrid .labelcol{width:45px}.mathgrid .signcol{width:15px}.mathgrid{border-spacing:1px}.mathgrid .digit{height:35px;font-size:1.25rem}.mathgrid .place{font-size:.62rem}.mathgrid .rowlabel{font-size:.63rem}.mathgrid .carry .rowlabel{font-size:.58rem}.notebook{padding:4px}.exchange{grid-template-columns:minmax(0,1fr) 23px minmax(55px,.45fr);gap:3px}.exchange .pieces{gap:2px}.exchange .from .block{--bw:22px;--bh:22px}.exchange .from .pieces{--bw:22px}.progress{font-size:.75rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="logo" aria-hidden="true">×</div><div><h1>La macchina delle moltiplicazioni</h1><p>Calcola in colonna, costruisci con i blocchi e scopri i cambi.</p></div></header>
+<form id="setup" class="panel setup" novalidate>
+<div class="field"><label for="factorA">Primo fattore</label><input id="factorA" inputmode="numeric" type="number" min="0" max="9999" step="1" value="248" required></div><div class="times" aria-hidden="true">×</div><div class="field"><label for="factorB">Secondo fattore</label><input id="factorB" inputmode="numeric" type="number" min="0" max="9999" step="1" value="6" required></div>
+<button type="submit" class="primary" id="start">Nuova moltiplicazione</button><button type="button" class="secondary" id="random">🎲 Casuale</button><button type="button" class="quiet reset" id="reset">↶ Ricomincia</button><p class="error" id="error" role="alert"></p></form>
+<div class="panel toolbar" aria-label="Comandi del procedimento"><button id="next" type="button" class="primary next">Calcola il passaggio successivo →</button><button id="change" type="button" class="secondary">Mostra il cambio</button><button id="partial" type="button" class="secondary">Mostra il prodotto parziale</button><button id="final" type="button" class="accent">Mostra il risultato finale</button><p class="toolbar-note">Il pulsante blu fa avanzare di un passo. Gli altri si attivano al momento giusto.</p></div>
+<div class="progress"><span id="progressText"></span><div class="progress-line" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div><span id="progressPercent"></span></div>
+<div class="workspace">
+<section class="panel board" aria-labelledby="boardTitle"><div class="sectionhead"><h2 id="boardTitle">Sul quaderno</h2><span class="small" id="boardContext"></span></div><div class="notebook" id="notebook"></div><p class="boardnote" id="boardNote"></p><div class="keyline"><span><i class="swatch"></i>Cifra in uso</span><span><i class="swatch c"></i>Riporto</span><span><i class="swatch w"></i>Cifra scritta</span></div></section>
+<section class="panel visual" aria-labelledby="visualTitle"><div class="sectionhead"><h2 id="visualTitle">Con i blocchi</h2><span class="small" id="visualContext"></span></div><div id="stepText" role="status" aria-live="polite" aria-atomic="true"></div><div id="visualBody" class="visualbody"></div></section>
+</div>
+<section class="panel legend" aria-labelledby="legendTitle"><h2 id="legendTitle">Il valore dei blocchi</h2><div class="legend-items" id="legendItems"></div></section>
+<p class="foot">Ogni cambio conserva lo stesso valore: 10 blocchi di un ordine diventano 1 blocco dell’ordine successivo.</p>
+</main>
+<script>
+'use strict';
+const ORDERS=[
+ {short:'U',name:'unità',one:'unità',color:'#2677d4',dark:'#15539d',value:1},
+ {short:'D',name:'decine',one:'decina',color:'#dc444d',dark:'#a92834',value:10},
+ {short:'C',name:'centinaia',one:'centinaio',color:'#38a66b',dark:'#22734a',value:100},
+ {short:'M',name:'migliaia',one:'migliaio',color:'#895bc5',dark:'#613b98',value:1000},
+ {short:'DM',name:'decine di migliaia',one:'decina di migliaia',color:'#f4c53b',dark:'#b48613',value:10000},
+ {short:'CM',name:'centinaia di migliaia',one:'centinaio di migliaia',color:'#eb8540',dark:'#a95119',value:100000},
+ {short:'UMi',name:'unità di milione',one:'unità di milione',color:'#23a6a6',dark:'#147575',value:1000000},
+ {short:'DMi',name:'decine di milioni',one:'decina di milioni',color:'#71839b',dark:'#43536b',value:10000000}
+];
+const fmt=n=>n.toLocaleString('it-IT');
+const digits=n=>String(n).split('').reverse().map(Number);
+const word=(n,p)=>`${fmt(n)} ${n===1?ORDERS[p].one:ORDERS[p].name}`;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const $=id=>document.getElementById(id);
+function buildModel(a,b){
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>9999||b>9999)throw Error('Fattori non validi');
+ const ad=digits(a),bd=digits(b),width=ad.length+bd.length;
+ const rows=bd.map((d,r)=>({digits:Array(width).fill(null),carries:Array(width).fill(null),complete:false,value:a*d*10**r}));
+ const state={rows,sum:Array(width).fill(null),sumCarries:Array(width).fill(null),sumStarted:false,finished:false};
+ const events=[];
+ const push=(type,info={})=>events.push({type,...info,state:clone(state)});
+ push('start');
+ for(let r=0;r<bd.length;r++){
+  let carry=0; const d=bd[r],row=rows[r];
+  for(let p=0;p<r;p++)row.digits[p]=0;
+  push('rowStart',{r,d});
+  for(let c=0;c<ad.length;c++){
+   const p=r+c,x=ad[c],raw=x*d,total=raw+carry,out=total%10,up=Math.floor(total/10),last=c===ad.length-1;
+   const info={r,c,p,x,d,raw,carry,total,out,up,last};
+   push('multiply',info);
+   if(carry>0)push('addCarry',info);
+   if(up>0){if(!last)row.carries[p+1]=up;push('change',info);}
+   row.digits[p]=out;if(last&&up>0)row.digits[p+1]=up;
+   push('write',info);carry=up;
+  }
+  row.complete=true;push('partial',{r,d,value:row.value});
+ }
+ state.sumStarted=true;push('sumStart');
+ let carry=0;const max=Math.max(1,...rows.map(row=>String(row.value).length));
+ for(let p=0;p<max||carry>0;p++){
+  const terms=rows.map(row=>row.digits[p]??0),raw=terms.reduce((s,n)=>s+n,0),total=raw+carry,out=total%10,up=Math.floor(total/10);
+  const info={p,terms,raw,carry,total,out,up};push('sumColumn',info);
+  if(carry>0)push('sumAddCarry',info);
+  if(up>0){state.sumCarries[p+1]=up;push('sumChange',info);}
+  state.sum[p]=out;push('sumWrite',info);carry=up;
+ }
+ state.finished=true;push('final',{value:a*b});
+ return {a,b,ad,bd,width,events};
+}
+// All drawings are inline SVG; each icon is a single exact base-ten block.
+const svgCache=new Map();
+function blockSvg(p){
+ if(svgCache.has(p))return svgCache.get(p);
+ const {color,dark,short}=ORDERS[p];let art='';
+ if(p===0){art=`<path d="M10 15 27 9 44 15 27 22Z" fill="#8ac0f9" stroke="${dark}"/><path d="M10 15v20l17 8V22Z" fill="${color}" stroke="${dark}"/><path d="M27 22v21l17-8V15Z" fill="${dark}" stroke="${dark}"/>`;}
+ else if(p===1){art=`<rect x="3" y="18" width="48" height="12" rx="1" fill="${color}" stroke="${dark}"/>`+Array.from({length:9},(_,i)=>`<path d="M${3+4.8*(i+1)} 18v12" stroke="#fff" stroke-opacity=".87" stroke-width=".65"/>`).join('')+`<path d="M3 30l3 3h47V21l-2-3v12Z" fill="${dark}"/>`;}
+ else if(p===2){art=`<rect x="7" y="5" width="40" height="40" fill="${color}" stroke="${dark}"/>`+Array.from({length:9},(_,i)=>`<path d="M${11+i*4} 5v40M7 ${9+i*4}h40" stroke="#fff" stroke-opacity=".8" stroke-width=".55"/>`).join('')+`<path d="M7 45l3 3h40V8l-3-3v40Z" fill="${dark}"/>`;}
+ else if(p===3){art=`<path d="M7 15 22 5 48 10 34 21Z" fill="#bc99ec" stroke="${dark}"/><path d="M7 15v26l27 7V21Z" fill="${color}" stroke="${dark}"/><path d="M34 21v27l14-10V10Z" fill="${dark}" stroke="${dark}"/>`+Array.from({length:9},(_,i)=>`<path d="M7 ${17.6+i*2.6}l27 6 14-10" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width=".6"/>`).join('');}
+ else {art=`<rect x="4" y="5" width="46" height="40" rx="5" fill="${color}" stroke="${dark}" stroke-width="1.7"/>`+Array.from({length:10},(_,i)=>`<rect x="${8+(i%5)*7.8}" y="${9+Math.floor(i/5)*7}" width="6.4" height="5.8" rx="1" fill="${ORDERS[p-1].color}" stroke="${ORDERS[p-1].dark}" stroke-width=".45"/>`).join('')+`<text x="27" y="39" font-size="12" font-weight="850" text-anchor="middle" fill="#1e293b" font-family="system-ui,sans-serif">${short}</text>`;}
+ const s=`<svg viewBox="0 0 54 52" aria-hidden="true" focusable="false">${art}</svg>`;svgCache.set(p,s);return s;
+}
+function block(p){return `<span class="block" aria-hidden="true">${blockSvg(p)}</span>`;}
+function pieceSize(p,compact=false){let w=p===0?29:p===1?43:p===2?39:39;let h=p===0?27:p===1?27:37;if(compact){w=Math.min(w,30);h=Math.min(h,29);}return `--bw:${w}px;--bh:${h}px`;}
+function pieces(n,p,cols=5,compact=false){return `<div class="pieces" style="${pieceSize(p,compact)};--cols:${Math.min(cols,Math.max(1,n))}" aria-hidden="true">${Array.from({length:n},()=>block(p)).join('')}</div>`;}
+function groups(n,p,compact=false){if(!n)return `<span class="zero">0 blocchi</span>`;let html='';for(let i=0;i<n;i+=10){const count=Math.min(10,n-i);html+=`<div class="group ${count===10?'ten':''}" role="img" aria-label="${word(count,p)}">${pieces(count,p,5,compact)}<div class="glabel">${word(count,p)}</div></div>`;}return `<div class="blockgroups">${html}</div>`;}
+function quantity(n,p,label='',compact=false){return `<div class="quantity"><div class="quantity-head"><span>${label||word(n,p)}</span>${label?`<span class="amount">${word(n,p)}</span>`:''}</div>${groups(n,p,compact)}</div>`;}
+function decomposition(value){const ds=digits(value);return `<div class="decomposition">${ds.map((n,p)=>({n,p})).reverse().filter(({n})=>n>0||value===0).map(({n,p})=>`<div class="placecard" style="--pc:${ORDERS[p].color}"><h3>${word(n,p)} · ${fmt(n*10**p)}</h3>${groups(n,p,true)}</div>`).join('')}</div>`;}
+function exchange(n,p){const up=Math.floor(n/10),out=n%10;let html='<div class="changegrid">';for(let i=0;i<up;i++)html+=`<div class="exchange" aria-label="Cambio ${i+1}: ${word(10,p)} equivalgono a ${word(1,p+1)}"><div class="from">${pieces(10,p,5,true)}<span>${word(10,p)}</span></div><div class="arrow" aria-hidden="true">→</div><div class="to">${block(p+1)}<span>${word(1,p+1)}</span></div></div>`;return html+`</div><div class="callout blue">Dopo il cambio</div><div class="afterchange">${quantity(up,p+1,'Blocchi ottenuti',true)}${quantity(out,p,'Blocchi rimasti',true)}</div>`;}
+let model,index=0;
+function begin(a,b){model=buildModel(a,b);index=0;$('factorA').value=a;$('factorB').value=b;$('error').textContent='';render();}
+function phase(e){if(e.type==='start')return 'Preparazione';if(e.type==='final')return 'Operazione completata';if(e.type.startsWith('sum'))return 'Somma dei prodotti parziali';return `Prodotto parziale ${e.r+1} di ${model.bd.length}`;}
+function activeCell(e,p,r){return e.r===r&&e.p===p&&['multiply','addCarry','change','write'].includes(e.type);}
+function renderBoard(e){
+ const s=e.state,w=model.width,positions=Array.from({length:w},(_,i)=>w-1-i);
+ const td=(p,v,cls='')=>`<td class="digit ${v===null||v===undefined?'empty':''} ${cls}" style="--pc:${ORDERS[p].color}">${v??'&nbsp;'}</td>`;
+ const row=(label,sign,cells,cls='')=>`<tr class="${cls}"><td class="rowlabel">${label}</td><td class="sign">${sign}</td>${cells}</tr>`;
+ const carryRow=(label,arr)=>row(label,'',positions.map(p=>`<td class="${arr[p]!=null?'carryval':''}">${arr[p]??''}</td>`).join(''),'carry');
+ const rule=()=>`<tr class="rule" aria-hidden="true"><td colspan="${w+2}"></td></tr>`;
+ const currentR=e.r??-1;
+ let html=`<table class="mathgrid" aria-label="Moltiplicazione in colonna"><colgroup><col class="labelcol"><col class="signcol">${positions.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th><th></th>${positions.map(p=>`<th scope="col" class="place" title="${ORDERS[p].name}" style="--pc:${ORDERS[p].color}">${ORDERS[p].short}</th>`).join('')}</tr></thead><tbody>`;
+ if(currentR>=0&&!s.rows[currentR].complete&&s.rows[currentR].carries.some(v=>v!=null)){
+  const aligned=Array(w).fill(null);s.rows[currentR].carries.forEach((v,p)=>{if(v!=null&&p-currentR>=0)aligned[p-currentR]=v;});html+=carryRow('Riporti in uso',aligned);
+ }
+ html+=row('1° fattore','',positions.map(p=>td(p,model.ad[p],e.c===p?'active':'')).join(''));
+ html+=row('2° fattore','×',positions.map(p=>td(p,model.bd[p],currentR===p?'active':'')).join(''))+rule();
+ s.rows.forEach((r,i)=>{
+  const begun=r.complete||currentR>=i||s.sumStarted; if(r.complete&&r.carries.some(v=>v!=null))html+=carryRow(`Riporti P${i+1}`,r.carries);
+  html+=row(`P${i+1}${i>0?' · '+ORDERS[i].short:''}`,i>0?'+':'',positions.map(p=>td(p,r.digits[p],(e.type==='write'&&activeCell(e,p,i))?'written':(e.type==='write'&&e.last&&e.up&&e.r===i&&p===e.p+1)?'written':(e.type.startsWith('sum')&&e.p===p&&r.digits[p]!=null)?'active':(begun&&p<i)?'shift':'')).join(''),begun?'':'pending');
+ });
+ if(s.sumStarted){if(s.sumCarries.some(v=>v!=null))html+=carryRow('Riporti somma',s.sumCarries);html+=rule();html+=row('Totale','=',positions.map(p=>td(p,s.sum[p],e.type==='sumWrite'&&e.p===p?'written':'')).join(''),s.finished?'finalrow':'');}
+ else html+=rule()+row('Totale','=',positions.map(p=>td(p,null)).join(''),'pending');
+ $('notebook').innerHTML=html+'</tbody></table>';
+ $('boardContext').textContent=s.finished?'Completata':s.sumStarted?'Somma in colonna':`P${Math.max(1,currentR+1)} / ${model.bd.length}`;
+ $('boardNote').textContent=s.finished?'I prodotti parziali e i riporti rimangono sul quaderno.':s.sumStarted?'Sommiamo le cifre della stessa colonna, da destra verso sinistra.':currentR>0?`Gli zeri grigi spostano il prodotto di ${currentR} ${currentR===1?'posizione':'posizioni'} a sinistra.`:'Partiamo dalle unità, a destra, e procediamo verso sinistra.';
+}
+function renderVisual(e){
+ let title='',formula='',explanation='',body='';const p=e.p;
+ const writeCall=(out,p,up,last)=>`<div class="callout">Scriviamo ${out} nella colonna ${ORDERS[p].name}.${up?last?` Scriviamo anche ${up} nella colonna ${ORDERS[p+1].name}, perché non ci sono altre cifre da moltiplicare.`:` Il riporto ${up} passa alla colonna ${ORDERS[p+1].name}.`:''}</div>`;
+ switch(e.type){
+ case 'start':title='Cominciamo!';formula=`${fmt(model.a)} × ${fmt(model.b)}`;explanation='Leggiamo il primo fattore con i blocchi. Poi partiamo dalla cifra delle unità del secondo fattore.';body=decomposition(model.a)+`<div class="callout blue">Premi «Calcola il passaggio successivo» per iniziare.</div>`;break;
+ case 'rowStart':title=`Moltiplichiamo per ${word(e.d,e.r)}`;formula=`${fmt(model.a)} × ${fmt(e.d*10**e.r)}`;explanation=e.r?`La cifra ${e.d} del secondo fattore si trova nelle ${ORDERS[e.r].name}. Il prodotto parte da questa colonna: scriviamo ${e.r} ${e.r===1?'zero':'zeri'} a destra.`:`Usiamo la cifra ${e.d} delle unità del secondo fattore. Cominciamo dalle unità del primo fattore.`;body=quantity(e.d,e.r,'Cifra del secondo fattore')+`<div class="callout blue">${e.r?'Anche il prodotto dei cubetti del primo fattore sarà espresso nelle '+ORDERS[e.r].name+'.':'Ogni cifra del primo fattore viene moltiplicata per '+e.d+'.'}</div>`;break;
+ case 'multiply':title=`Moltiplichiamo le ${ORDERS[e.c].name} del primo fattore`;formula=`${e.x} × ${e.d} = ${e.raw}`;explanation=`Otteniamo ${word(e.raw,p)}.${e.r?` Stiamo moltiplicando per una cifra delle ${ORDERS[e.r].name}: il prodotto appartiene alla colonna ${ORDERS[p].name}.`:''}${e.carry?` Dobbiamo ancora aggiungere il riporto ${e.carry}.`:e.up?' Possiamo formare gruppi da dieci.':' Non serve un cambio.'}`;body=quantity(e.raw,p,'Prodotto');break;
+ case 'addCarry':title='Aggiungiamo il riporto';formula=`${e.raw} + ${e.carry} = ${e.total}`;explanation=`Aggiungiamo ${word(e.carry,p)} al prodotto, ottenendo ${word(e.total,p)}.`;body=`<div class="plusparts">${quantity(e.raw,p,'Prodotto',true)}${quantity(e.carry,p,'Riporto',true)}</div>${quantity(e.total,p,'In tutto')}`;break;
+ case 'change':case 'sumChange':title='Facciamo il cambio!';formula=`${word(e.total,p)} = ${word(e.up,p+1)} + ${word(e.out,p)}`;explanation=`Ogni gruppo di dieci ${ORDERS[p].name} diventa un blocco di valore superiore. ${e.up===1?'Otteniamo un nuovo blocco':'Otteniamo '+e.up+' nuovi blocchi'} e conserviamo ${word(e.out,p)}. ${e.type==='change'&&e.last?'Il nuovo blocco si scrive a sinistra nella riga del prodotto.':'Il numero dei nuovi blocchi è il riporto nella colonna successiva.'}`;body=exchange(e.total,p);break;
+ case 'write':title='Scriviamo la cifra';formula=`${e.total} = ${e.up*10} + ${e.out}`;explanation=`Nella colonna ${ORDERS[p].name} rimangono ${word(e.out,p)}.`;body=quantity(e.out,p,'Da scrivere')+(e.up?quantity(e.up,p+1,e.last?'Da scrivere a sinistra':'Riporto alla colonna successiva'):'')+writeCall(e.out,p,e.up,e.last);break;
+ case 'partial':title=`Prodotto parziale ${e.r+1} completato`;formula=`${fmt(model.a)} × ${fmt(e.d*10**e.r)} = ${fmt(e.value)}`;explanation=`Abbiamo scritto il prodotto per la cifra ${e.d} delle ${ORDERS[e.r].name} nella riga P${e.r+1}. ${e.r+1<model.bd.length?'Ora passiamo alla cifra successiva del secondo fattore.':'Ora sommiamo i prodotti parziali.'}`;body=decomposition(e.value);break;
+ case 'sumStart':title=model.bd.length===1?'Completiamo il risultato':'Sommiamo i prodotti parziali';formula=model.bd.length===1?fmt(e.state.rows[0].value):e.state.rows.map(r=>fmt(r.value)).join(' + ');explanation=model.bd.length===1?'C’è un solo prodotto parziale: riportiamo le sue cifre nella riga del totale, una alla volta.':'Partiamo dalle unità e sommiamo una colonna alla volta. Se otteniamo dieci blocchi o più, eseguiamo un cambio anche nella somma.';body=`<div class="callout blue">${model.bd.length===1?'Il totale sarà uguale al prodotto parziale.':'Sommiamo solo blocchi dello stesso ordine.'}</div>`;break;
+ case 'sumColumn':title=`Sommiamo le ${ORDERS[p].name}`;formula=`${e.terms.join(' + ')} = ${e.raw}`;explanation=`Nella colonna ${ORDERS[p].name} i prodotti parziali danno ${word(e.raw,p)}.${e.carry?` Aggiungeremo anche il riporto ${e.carry}.`:''}`;body=`<div class="plusparts">${e.terms.map((n,i)=>quantity(n,p,`P${i+1}`,true)).join('')}</div>${quantity(e.raw,p,'Somma della colonna')}`;break;
+ case 'sumAddCarry':title='Aggiungiamo il riporto della somma';formula=`${e.raw} + ${e.carry} = ${e.total}`;explanation=`Uniamo i blocchi della colonna e il riporto proveniente dalla colonna precedente.`;body=`<div class="plusparts">${quantity(e.raw,p,'Somma',true)}${quantity(e.carry,p,'Riporto',true)}</div>${quantity(e.total,p,'In tutto')}`;break;
+ case 'sumWrite':title='Scriviamo la cifra del totale';formula=`${e.total} = ${e.up*10} + ${e.out}`;explanation=`Scriviamo ${e.out} nella colonna ${ORDERS[p].name} della riga Totale.`;body=quantity(e.out,p,'Da scrivere')+(e.up?quantity(e.up,p+1,'Riporto alla colonna successiva'):'')+writeCall(e.out,p,e.up,false);break;
+ case 'final':title='Moltiplicazione completata!';formula=`${fmt(model.a)} × ${fmt(model.b)} = ${fmt(e.value)}`;explanation=model.bd.length>1?`La somma dei prodotti parziali è ${e.state.rows.map(r=>fmt(r.value)).join(' + ')} = ${fmt(e.value)}. Ecco il risultato costruito con i blocchi.`:'Abbiamo ottenuto il risultato. Ecco tutti i blocchi che lo compongono.';body=decomposition(e.value)+`<div class="callout">Risultato: ${fmt(e.value)}. Puoi ricominciare oppure scegliere una nuova moltiplicazione.</div>`;break;
+ }
+ $('stepText').innerHTML=`<span class="stepbadge">${phase(e)}</span><h3 class="stepheading">${title}</h3><div class="formula">${formula}</div><p class="explanation">${explanation}</p>`;$('visualBody').innerHTML=body;$('visualContext').textContent=p!=null?ORDERS[p].name:'';
+}
+function render(){const e=model.events[index],next=model.events[index+1];renderBoard(e);renderVisual(e);
+ const total=model.events.length-1,percent=Math.round(index*100/total);$('progressText').textContent=`Passaggio ${index} di ${total}`;$('progressPercent').textContent=`${percent}%`;$('progressFill').style.width=`${percent}%`;$('progressBar').setAttribute('aria-valuenow',percent);
+ $('next').disabled=!next;$('change').disabled=!next||!['change','sumChange'].includes(next.type);$('partial').disabled=!next||next.type!=='partial';$('final').disabled=!next||next.type!=='final';
+ const active=next&&['change','sumChange'].includes(next.type)?'change':next&&next.type==='partial'?'partial':next&&next.type==='final'?'final':'';
+ ['change','partial','final'].forEach(id=>{$(id).classList.toggle('accent',id===active||id==='final');$(id).classList.toggle('secondary',id!==active&&id!=='final');});
+ $('legendItems').innerHTML=ORDERS.slice(0,Math.max(5,model.width)).map((o,p)=>`<div class="legend-item">${block(p)}<span>${o.one} (${fmt(o.value)})</span></div>`).join('');
+}
+function advance(){if(index<model.events.length-1){index++;render();}}
+function parseFactor(el){const v=el.value.trim();if(!/^\d+$/.test(v)||!Number.isInteger(Number(v))||Number(v)>9999)return null;return Number(v);}
+$('setup').addEventListener('submit',ev=>{ev.preventDefault();const a=parseFactor($('factorA')),b=parseFactor($('factorB'));if(a===null||b===null){$('error').textContent='Inserisci due numeri interi da 0 a 9999.';(a===null?$('factorA'):$('factorB')).focus();return;}begin(a,b);});
+$('random').addEventListener('click',()=>{const lengths=[1,2,3,4];const randomFactor=()=>{const l=lengths[Math.floor(Math.random()*lengths.length)];const min=l===1?0:10**(l-1);return min+Math.floor(Math.random()*(10**l-min));};let a=randomFactor(),b=randomFactor();if(a===model.a&&b===model.b)b=(b+1)%10000;begin(a,b);});
+$('reset').addEventListener('click',()=>begin(model.a,model.b));
+['next','change','partial','final'].forEach(id=>$(id).addEventListener('click',advance));
+begin(248,6);
+</script>
+</body>
+</html>
